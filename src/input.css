@@ -1,0 +1,71 @@
+@font-face {
+    font-family: "YoungSerif";
+    src: url("../assets/fonts/young-serif/YoungSerif-Regular.ttf")
+        format("truetype");
+}
+@font-face {
+    font-family: "Outfit";
+    src: url("../assets/fonts/outfit/Outfit-VariableFont_wght.ttf")
+        format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+
+@import "tailwindcss";
+
+@theme {
+    --color-rose-800: #7a284e;
+    --color-rose-50: #fff7fb;
+    --color-stone-900: #321e2c;
+    --color-stone-600: #5f564d;
+    --color-stone-150: #e3ddd7;
+    --color-stone-100: #f3e5d7;
+    --color-brown-800: #854632;
+    --font-YoungSerif: "YoungSerif";
+    --font-Outfit: "Outfit";
+    --font-OutfitSemiBold: "OutfitSemiBold";
+}
+
+@layer base {
+
+    body {
+        @apply text-base text-stone-600 font-Outfit;
+    }
+    h1 {
+        @apply md:text-[40px] text-stone-900 font-YoungSerif text-4xl;
+    }
+    h2 {
+        @apply text-[28px] text-brown-800 font-YoungSerif md:mb-8 mb-3.5;
+    }
+
+    ul {
+        @apply ml-6;
+    }
+    ol {
+        @apply ml-6 [counter-reset:count];
+    }
+    li {
+        @apply before:block pl-4 md:pl-6 before:absolute relative text-stone-600 before:-left-4 md:mb-2.5 mb-1.5;
+
+    }
+    ul li {
+        @apply before:content-[''] before:rounded-[50%] before:bg-rose-800 before:w-[4px] before:h-[4px]  before:top-1/2 ;
+    }
+
+    li span {
+        @apply font-bold;
+    }
+    ol li {
+        @apply before:[content:counter(count)"."] before:text-brown-800 before:font-bold before:top-0 [counter-increment:count];
+    }
+    tr {
+        @apply border-b border-stone-150 mb-8;
+    }
+    th {
+        @apply text-left text-stone-600 font-normal font-Outfit py-4 px-8;
+    }
+    td {
+        @apply py-4 px-8 text-brown-800 font-bold;
+    }
+}
